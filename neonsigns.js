@@ -401,7 +401,7 @@ function drawIcon(g, key, S) {
   } else if (key === 'berserker') {
     // t843u / v225: more Viking detail, ~45% less neon glow (blur / alpha / colour) so the lines stay sharp
     const steel = '#b8c4d0', gold = '#d4b032', fur = '#d0661c', wood = '#c08040';
-    const ember = '#c42816', wrap = '#a06030', skin = '#c47a52', edge = '#d4dee8', mail = '#8e98a4', braid = '#f09840';
+    const ember = '#c42816', wrap = '#a06030', skin = '#3a322c', edge = '#d4dee8', mail = '#8e98a4', braid = '#6a5a48';
     // local dim neon — do not change neonStroke(), which the other icons still use at blur 18
     const glow = (col, w, blur, a0, fn, mode) => {
       g.save();
@@ -474,42 +474,24 @@ function drawIcon(g, key, S) {
     stroke(gold, 5, c => { c.moveTo(vx - 32, cy + 70); c.lineTo(vx + 32, cy + 70); });
     fillc(gold, 1.8, c => { c.rect(vx - 6, cy + 64, 12, 14); });
     fine('#8a6a18', 1.6, c => { c.moveTo(vx, cy + 66); c.lineTo(vx, cy + 76); });
-    // forked beard with braided strands (ends above the belt)
-    fillc(fur, 2.4, c => {
-      c.moveTo(vx - 28, cy + 6);
-      c.quadraticCurveTo(vx - 38, cy + 30, vx - 26, cy + 50);
-      c.lineTo(vx - 22, cy + 66);
-      c.lineTo(vx - 8, cy + 46);
-      c.lineTo(vx, cy + 54);
-      c.lineTo(vx + 8, cy + 46);
-      c.lineTo(vx + 22, cy + 66);
-      c.lineTo(vx + 26, cy + 50);
-      c.quadraticCurveTo(vx + 38, cy + 30, vx + 28, cy + 6);
-      c.quadraticCurveTo(vx, cy + 20, vx - 28, cy + 6);
+    // short dark silverback jaw / gorilla muzzle (no human beard or braids)
+    fillc('#2a2420', 2.4, c => {
+      c.moveTo(vx - 22, cy + 2);
+      c.quadraticCurveTo(vx - 28, cy + 18, vx - 16, cy + 28);
+      c.lineTo(vx, cy + 32);
+      c.lineTo(vx + 16, cy + 28);
+      c.quadraticCurveTo(vx + 28, cy + 18, vx + 22, cy + 2);
+      c.quadraticCurveTo(vx, cy + 12, vx - 22, cy + 2);
       c.closePath();
     });
-    fine(braid, 1.6, c => {
-      // left braid
-      c.moveTo(vx - 16, cy + 12); c.quadraticCurveTo(vx - 22, cy + 34, vx - 18, cy + 58);
-      c.moveTo(vx - 10, cy + 14); c.quadraticCurveTo(vx - 16, cy + 36, vx - 14, cy + 52);
-      // right braid
-      c.moveTo(vx + 16, cy + 12); c.quadraticCurveTo(vx + 22, cy + 34, vx + 18, cy + 58);
-      c.moveTo(vx + 10, cy + 14); c.quadraticCurveTo(vx + 16, cy + 36, vx + 14, cy + 52);
-      // middle notch
-      c.moveTo(vx - 2, cy + 18); c.quadraticCurveTo(vx, cy + 36, vx, cy + 48);
-      c.moveTo(vx + 2, cy + 18); c.quadraticCurveTo(vx, cy + 36, vx, cy + 48);
-      // cross-ties on the braids
-      for (const [x, y] of [[vx - 18, cy + 28], [vx - 19, cy + 40], [vx - 18, cy + 52], [vx + 18, cy + 28], [vx + 19, cy + 40], [vx + 18, cy + 52]]) {
-        c.moveTo(x - 4, y); c.lineTo(x + 4, y + 1);
-      }
+    fillc('#1a1614', 2, c => { c.ellipse(vx, cy + 8, 16, 12, 0, 0, 7); });
+    fillc('#0a0808', 1.2, c => {
+      c.ellipse(vx - 5, cy + 8, 3, 2.2, -0.2, 0, 7);
+      c.moveTo(vx + 8, cy + 8);
+      c.ellipse(vx + 5, cy + 8, 3, 2.2, 0.2, 0, 7);
     });
-    // moustache strands
-    stroke(fur, 3.5, c => {
-      c.moveTo(vx - 18, cy + 2); c.quadraticCurveTo(vx - 8, cy + 10, vx - 2, cy + 6);
-      c.moveTo(vx + 18, cy + 2); c.quadraticCurveTo(vx + 8, cy + 10, vx + 2, cy + 6);
-    });
-    // open face below the helmet rim
-    fillc(skin, 2.2, c => { c.ellipse(vx, cy - 8, 24, 20, 0, 0, 7); });
+    // gorilla face below the helmet rim
+    fillc(skin, 2.2, c => { c.ellipse(vx, cy - 8, 26, 22, 0, 0, 7); });
     // helmet dome sits on the brow, leaving the eyes and beard clear
     fillc(steel, 2.4, c => {
       c.moveTo(vx - 42, cy - 18);
